@@ -40,6 +40,12 @@ data:
       mnemonic: "<path:ixo_core/data/matrix#MATRIX_ROOMS_BOT_DID_MNEMONIC>"
       hostname: "rooms.bot.devmx.ixo.earth"
 
+    # Per-user notifications room: the notification bot that is invited to it and asked to join.
+    # Its DID is read from {botUrl}/.well-known/did.json.
+    notifications:
+      botUserId: "@ixo-notification-bot:devmx.ixo.earth"
+      botUrl: "https://notification.bot.devmx.ixo.earth"
+
     # REST API config
     restApi:
       # Set to true to enable the REST API
