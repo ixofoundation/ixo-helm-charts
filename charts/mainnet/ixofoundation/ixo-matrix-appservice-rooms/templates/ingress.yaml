@@ -57,5 +57,22 @@ spec:
               servicePort: {{ $svcPort }}
               {{- end }}
           {{- end }}
+          # Calls from the homeserver (/_matrix/app/v1/transactions, ping, users, rooms) go to the
+          # appservice port. Needed when the homeserver reaches the bot through this address
+          # (registration url = https://<this host>); harmless otherwise, every call needs hs_token.
+          - path: /_matrix/app
+            {{- if semverCompare ">=1.18-0" $.Capabilities.KubeVersion.GitVersion }}
+            pathType: Prefix
+            {{- end }}
+            backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.GitVersion }}
+              service:
+                name: {{ $fullName }}
+                port:
+                  number: 9000
+              {{- else }}
+              serviceName: {{ $fullName }}
+              servicePort: 9000
+              {{- end }}
     {{- end }}
 {{- end }}
